@@ -1,0 +1,36 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT License.
+
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: orca-premium-v2
+provisioner: disk.csi.azure.com
+parameters:
+  skuName: PremiumV2_LRS
+  cachingMode: None
+  csi.storage.k8s.io/fstype: ext4
+reclaimPolicy: Retain
+allowVolumeExpansion: true
+volumeBindingMode: WaitForFirstConsumer
+---
+apiVersion: cetirun.microsoft.com/v1alpha1
+kind: Sandbox
+metadata:
+  name: orca-premium-v2
+spec:
+  type: container
+  resources:
+    agent:
+      requests: {cpu: "2", memory: 4Gi, ephemeral-storage: 2Gi}
+      limits: {cpu: "4", memory: 8Gi, ephemeral-storage: 8Gi}
+    helpers:
+      requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 128Mi}
+      limits: {cpu: 500m, memory: 2Gi, ephemeral-storage: 512Mi}
+  storage:
+    home:
+      storageClassName: orca-premium-v2
+      size: 1Ti
+      accessMode: ReadWriteOncePod
+    scratch:
+      sizeLimit: 4Gi

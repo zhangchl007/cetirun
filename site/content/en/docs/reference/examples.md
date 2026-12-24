@@ -12,6 +12,7 @@ start for your own image. Each example has a README with its full steps.
 | --- | --- | --- | --- | --- |
 | Pi Agent | A Custom Agent with the Pi coding agent, a terminal UI, and an OpenAI-compatible HTTP adapter for Portal Chat | Node tests | Yes, to deploy the image | [README]({{< repo "examples/pi-agent/README.md" >}}) |
 | VS Code Server | A Custom Agent with a VS Code Server Web UI and Copilot Chat through the AI Gateway | Node tests | Yes, to deploy the image | [README]({{< repo "examples/vscode-server/README.md" >}}) |
+| Orca desktop | Linux Orca in the Portal browser with a 1 TiB Premium SSD v2 HOME | Node tests | Yes, to deploy and qualify the runtime | [README]({{< repo "examples/orca-desktop/README.md" >}}) |
 | Coding agents | GitHub Copilot CLI, Claude Code, and Codex CLI as three Custom Agents | Adapter tests | Yes, to deploy the images | [README]({{< repo "examples/coding-agents/README.md" >}}) |
 | Coding runtime mock | An offline demonstration of the Custom Chat interface with fixed synthetic results | Yes | No | [README]({{< repo "examples/coding-agents/examples/coding-runtime/README.md" >}}) |
 | Native Sandbox first run | One OpenClaw Agent in a Kata Sandbox with a shared AI Gateway model, a network comparison, and cleanup | No | Yes, a cluster with a registered Sandbox platform | [README]({{< repo "examples/native-sandbox/README.md" >}}) |
