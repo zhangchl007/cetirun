@@ -1,0 +1,27 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT License.
+
+apiVersion: cetirun.microsoft.com/v1alpha1
+kind: Agent
+metadata:
+  name: orca-web-test
+spec:
+  team: example-team
+  sandboxRef: orca-web-test
+  modelAccess:
+    sharedModels: true
+    githubCopilot: false
+  user:
+    alias: example-user
+    displayName: Example User
+  agent:
+    type: custom
+    image: registry.example.com/cetirun-orca-web@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    username: vibe
+    port: 8080
+    webUI: true
+  helm:
+    version: "0.1.1"
+    values:
+      desktop:
+        enabled: false

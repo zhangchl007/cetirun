@@ -88,7 +88,7 @@ export function createDesktopServer({ basePath, vncPort = 5900, assets = "/usr/s
     if (!pathname.startsWith(basePath)) return respond(res, 404, "text/plain", "Not found");
     const subpath = pathname.slice(basePath.length);
     let file;
-    if (subpath === "" || subpath === "viewer.mjs") {
+    if (subpath === "" || subpath === "viewer.mjs" || subpath === "viewer.css") {
       file = join(here, subpath || "viewer.html");
     } else if (/^novnc\/(?:core|vendor)\/(?:[a-z0-9_.-]+\/)*[a-z0-9_.-]+$/i.test(subpath)
         && !subpath.split("/").some((segment) => segment.startsWith(".")) && Object.hasOwn(types, extname(subpath))) {

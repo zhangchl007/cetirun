@@ -51,6 +51,11 @@ display=$!
 pids+=("$display")
 await Xtigervnc "$display" bash -c 'xdpyinfo >/dev/null 2>&1'
 
+openbox --config-file /opt/cetirun-orca/openbox.xml &
+window_manager=$!
+pids+=("$window_manager")
+await Openbox "$window_manager" bash -c 'xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q "window id #"'
+
 # Use the Chromium user-namespace sandbox, not the setuid helper.
 /opt/Orca/orca-ide --disable-setuid-sandbox &
 orca=$!

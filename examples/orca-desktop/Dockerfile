@@ -26,12 +26,12 @@ RUN install -d /usr/share/doc/orca-ide \
     && echo 'ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3  /usr/share/doc/orca-ide/LICENSE' | sha256sum -c -
 
 RUN apt-get update \
-    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends node-ws \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends node-ws openbox \
     && node -e 'require("ws")' \
     && apt-get clean
 
 WORKDIR /opt/cetirun-orca
-COPY --chmod=0644 server.mjs viewer.html viewer.mjs ./
+COPY --chmod=0644 openbox.xml server.mjs viewer.css viewer.html viewer.mjs ./
 COPY --chmod=0755 start.sh ./
 ENV HOME=/home/vibe
 USER 1024:1024

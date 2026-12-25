@@ -49,11 +49,18 @@ test("serves the viewer only inside the Agent prefix, apart from the health prob
   assert.equal(initialized, true);
   const page = await fetch(`${base}${prefix}`);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /src="\.\/viewer\.mjs"/);
+  const html = await page.text();
+  assert.match(html, /src="\.\/viewer\.mjs"/);
+  assert.match(html, /href="\.\/viewer\.css"/);
+  assert.match(html, /id="resize-desktop"/);
+  assert.match(html, /id="fullscreen"/);
+  const stylesheet = await fetch(`${base}${prefix}viewer.css`);
+  assert.equal(stylesheet.headers.get("content-type"), "text/css; charset=utf-8");
+  assert.match(await stylesheet.text(), /grid-template-rows:\s*auto minmax\(0,\s*1fr\)/);
   const code = await fetch(`${base}${prefix}viewer.mjs`);
   assert.equal(code.headers.get("content-type"), "text/javascript; charset=utf-8");
   assert.match(await code.text(), /new URL\("\.\/websockify"/);
-  for (const path of ["/viewer.mjs", "/ui/other/", `${prefix}novnc/core/%2e%2e%2fviewer.mjs`]) {
+  for (const path of ["/viewer.mjs", "/viewer.css", "/ui/other/", `${prefix}novnc/core/%2e%2e%2fviewer.mjs`]) {
     assert.equal((await fetch(`${base}${path}`)).status, 404, path);
   }
 });

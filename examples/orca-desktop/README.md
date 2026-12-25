@@ -29,6 +29,12 @@ converts its prefixed WebSocket directly to this private RFB stream. Do not
 publish the RFB port. The health probe completes an RFB handshake in shared
 mode before reporting readiness. It never asks for a framebuffer update.
 
+The viewer fills the browser tab and can enter full screen. **Fit desktop to
+window** changes the remote desktop resolution, and the Orca application
+window starts maximized. Turn off the fit control when several clients need
+to share a fixed desktop resolution; the browser still scales the view
+without cutting off the desktop.
+
 ## Storage and deployment prerequisites
 
 [storage.yaml](storage.yaml) defines a StorageClass with `PremiumV2_LRS`,

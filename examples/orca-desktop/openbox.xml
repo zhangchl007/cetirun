@@ -1,0 +1,11 @@
+<!--
+Copyright (c) Microsoft Corporation.
+Licensed under the MIT License.
+-->
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <applications>
+    <application name="orca-ide" type="normal">
+      <maximized>yes</maximized>
+    </application>
+  </applications>
+</openbox_config>

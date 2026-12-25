@@ -8,10 +8,15 @@ Licensed under the MIT License.
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Orca desktop</title>
+    <link rel="stylesheet" href="./viewer.css">
     <script type="module" src="./viewer.mjs"></script>
   </head>
   <body>
-    <p id="status" role="status">Connecting to the Orca desktop...</p>
+    <header class="toolbar" aria-label="Desktop controls">
+      <p id="status" role="status">Connecting to the Orca desktop...</p>
+      <label><input id="resize-desktop" type="checkbox" checked disabled> Fit desktop to window</label>
+      <button id="fullscreen" type="button" hidden>Full screen</button>
+    </header>
     <main id="desktop" aria-label="Orca desktop"></main>
   </body>
 </html>
